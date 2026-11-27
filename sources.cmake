@@ -4,7 +4,6 @@
 set(CLOUD_INCLUDE_DIRS
     ${CMAKE_CURRENT_LIST_DIR}/src
     ${CMAKE_CURRENT_LIST_DIR}/src/utils
-    ${CMAKE_CURRENT_LIST_DIR}/src/models
 )
 
 set(CLOUD_SOURCES

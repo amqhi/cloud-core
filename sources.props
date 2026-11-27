@@ -2,7 +2,7 @@
 <!-- AUTO-GENERATED FILE. DO NOT EDIT DIRECTLY. -->
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
-    <CloudIncludeDirs>$(CloudIncludeDirs)$(MSBuildThisFileDirectory)src;$(MSBuildThisFileDirectory)src\utils;$(MSBuildThisFileDirectory)src\models;</CloudIncludeDirs>
+    <CloudIncludeDirs>$(CloudIncludeDirs)$(MSBuildThisFileDirectory)src;$(MSBuildThisFileDirectory)src\utils;</CloudIncludeDirs>
     <CloudJavaBindingIncludeDirs>$(CloudJavaBindingIncludeDirs)$(MSBuildThisFileDirectory)bindings\java;</CloudJavaBindingIncludeDirs>
   </PropertyGroup>
   <ItemGroup>
@@ -34,9 +34,6 @@
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="$(MSBuildThisFileDirectory)bindings\java\java_item_manager.cpp" Condition="'$(IncludeJavaBindings)' == 'true'">
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="$(MSBuildThisFileDirectory)bindings\java\java_network_callback.cpp" Condition="'$(IncludeJavaBindings)' == 'true'">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="$(MSBuildThisFileDirectory)bindings\java\java_settings.cpp" Condition="'$(IncludeJavaBindings)' == 'true'">
