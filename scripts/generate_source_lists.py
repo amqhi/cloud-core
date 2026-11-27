@@ -14,7 +14,6 @@ def get_shared_definitions():
         "include_dirs": [
             ROOT_DIR / "src",
             ROOT_DIR / "src" / "utils",
-            ROOT_DIR / "src" / "models",
             ],
         "sources": [
             ROOT_DIR / "src" / "api.cpp",
