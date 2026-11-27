@@ -95,9 +95,9 @@ def generate_msbuild_props(defs):
         rel = pathlib.Path(p).relative_to(ROOT_DIR)
         return f"$(MSBuildThisFileDirectory){str(rel).replace('/', '\\')}"
 
-    def compile_entry(ms_path, *, java=False, compile_as_c=False):
+    def compile_entry(ms_path, *, language='cpp', compile_as_c=False):
         attrs = []
-        if java:
+        if language == 'java':
             attrs.append('Condition="\'$(IncludeJavaBindings)\' == \'true\'"')
         lines = [f'    <ClCompile Include="{ms_path}"' + (f' {attrs[0]}' if attrs else '') + '>']
         lines.append('      <PrecompiledHeader>NotUsing</PrecompiledHeader>')
@@ -106,8 +106,8 @@ def generate_msbuild_props(defs):
         lines.append('    </ClCompile>')
         return '\n'.join(lines)
 
-    def include_entry(ms_path, *, java=False):
-        if java:
+    def include_entry(ms_path, *, language='cpp'):
+        if language == 'java':
             return (
                 f'    <ClInclude Include="{ms_path}" '
                 f'Condition="\'$(IncludeJavaBindings)\' == \'true\'" />'
@@ -132,9 +132,9 @@ def generate_msbuild_props(defs):
         ms_path = to_msbuild_path(p)
         ext = p.suffix.lower()
         if ext in [".cpp", ".c", ".cc", ".cxx"]:
-            cl_compile.append(compile_entry(ms_path, java=True))
+            cl_compile.append(compile_entry(ms_path, language='java'))
         elif ext in [".h", ".hpp", ".hxx"]:
-            cl_include.append(include_entry(ms_path, java=True))
+            cl_include.append(include_entry(ms_path, language='java'))
 
     xml_content = f"""<?xml version="1.0" encoding="utf-8"?>
 <!-- AUTO-GENERATED FILE. DO NOT EDIT DIRECTLY. -->
