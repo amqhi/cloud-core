@@ -9,44 +9,30 @@ ROOT_DIR = pathlib.Path(__file__).parent.parent.resolve()
 
 def get_shared_definitions():
     """Return the shared sources and include paths."""
+    def _sources(base_dir: Path, extensions: tuple[str, ...] = (".cpp", ".h", ".hpp", ".c")) -> list[Path]:
+        """Collect matching source and header files in base_dir in sorted order."""
+        if not base_dir.exists():
+            return []
+        return sorted(
+            path
+            for path in base_dir.iterdir()
+            if path.is_file() and path.suffix in extensions
+        )
+
     return {
         "include_dirs": [
             ROOT_DIR / "src",
             ROOT_DIR / "src" / "utils",
             ],
         "sources": [
-            ROOT_DIR / "src" / "api.cpp",
-            ROOT_DIR / "src" / "api.h",
-            ROOT_DIR / "src" / "core.cpp",
-            ROOT_DIR / "src" / "core.h",
-            ROOT_DIR / "src" / "item_manager.cpp",
-            ROOT_DIR / "src" / "item_manager.h",
-            ROOT_DIR / "src" / "cached_state.cpp",
-            ROOT_DIR / "src" / "cached_state.h",
-            ROOT_DIR / "src" / "settings.cpp",
-            ROOT_DIR / "src" / "settings.h",
-            ROOT_DIR / "src" / "utils" / "item_utils.cpp",
-            ROOT_DIR / "src" / "utils" / "item_utils.h",
-            ROOT_DIR / "src" / "notifier.h",
-            ROOT_DIR / "src" / "network_provider.h",
-            ROOT_DIR / "src" / "database_provider.cpp",
-            ROOT_DIR / "src" / "database_provider.h",
-            ROOT_DIR / "src" / "secure_storage_provider.h",
-            ROOT_DIR / "src" / "platform_utils.h",
+            *_sources(ROOT_DIR / "src"),
+            *_sources(ROOT_DIR / "utils"),
             ],
         "java_include_dirs": [
             ROOT_DIR / "bindings" / "java",
             ],
         "java_sources": [
-            ROOT_DIR / "bindings" / "java" / "java_binding_macros.h",
-            ROOT_DIR / "bindings" / "java" / "java_cached_state.cpp",
-            ROOT_DIR / "bindings" / "java" / "java_core.cpp",
-            ROOT_DIR / "bindings" / "java" / "java_item_manager.cpp",
-            ROOT_DIR / "bindings" / "java" / "java_network_provider.h",
-            ROOT_DIR / "bindings" / "java" / "java_notifier.h",
-            ROOT_DIR / "bindings" / "java" / "java_platform_utils.h",
-            ROOT_DIR / "bindings" / "java" / "java_secure_storage_provider.h",
-            ROOT_DIR / "bindings" / "java" / "java_settings.cpp",
+            *_sources(ROOT_DIR / "bindings" / "java"),
             ]
     }
 

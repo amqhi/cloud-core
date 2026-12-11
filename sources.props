@@ -9,22 +9,19 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)src\api.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\cached_state.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="$(MSBuildThisFileDirectory)src\core.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\database_provider.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="$(MSBuildThisFileDirectory)src\item_manager.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="$(MSBuildThisFileDirectory)src\cached_state.cpp">
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-    </ClCompile>
     <ClCompile Include="$(MSBuildThisFileDirectory)src\settings.cpp">
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="$(MSBuildThisFileDirectory)src\utils\item_utils.cpp">
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="$(MSBuildThisFileDirectory)src\database_provider.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="$(MSBuildThisFileDirectory)bindings\java\java_cached_state.cpp" Condition="'$(IncludeJavaBindings)' == 'true'">
@@ -42,16 +39,15 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="$(MSBuildThisFileDirectory)src\api.h" />
-    <ClInclude Include="$(MSBuildThisFileDirectory)src\core.h" />
-    <ClInclude Include="$(MSBuildThisFileDirectory)src\item_manager.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)src\cached_state.h" />
-    <ClInclude Include="$(MSBuildThisFileDirectory)src\settings.h" />
-    <ClInclude Include="$(MSBuildThisFileDirectory)src\utils\item_utils.h" />
-    <ClInclude Include="$(MSBuildThisFileDirectory)src\notifier.h" />
-    <ClInclude Include="$(MSBuildThisFileDirectory)src\network_provider.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\core.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)src\database_provider.h" />
-    <ClInclude Include="$(MSBuildThisFileDirectory)src\secure_storage_provider.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\item_manager.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\network_provider.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\notifier.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)src\platform_utils.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\secure_storage_provider.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\settings.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)bindings\java\java_binding_macros.h" Condition="'$(IncludeJavaBindings)' == 'true'" />
     <ClInclude Include="$(MSBuildThisFileDirectory)bindings\java\java_network_provider.h" Condition="'$(IncludeJavaBindings)' == 'true'" />
     <ClInclude Include="$(MSBuildThisFileDirectory)bindings\java\java_notifier.h" Condition="'$(IncludeJavaBindings)' == 'true'" />
