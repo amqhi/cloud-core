@@ -11,6 +11,7 @@ class Settings : public SettingsBase {
 
     public:
         explicit Settings(Core& core);
+    void initialize() override;
     void initialize(const nlohmann::json& json) override;
 
 private:

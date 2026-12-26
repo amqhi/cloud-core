@@ -7,6 +7,11 @@ Settings::Settings(Core& core) : SettingsBase(core)
 {
 }
 
+void Settings::initialize()
+{
+    SettingsBase::initialize();
+}
+
 void Settings::initialize(const nlohmann::json& json)
 {
 }
