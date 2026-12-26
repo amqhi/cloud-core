@@ -25,6 +25,7 @@ public:
     void initialize() override;
 
 private:
+    std::string_view app_type() override;
     // std::unique_ptr<CachedStateBase> create_cached_state() override
     // {
     //     return std::make_unique<CachedState>(m_app_support_path);

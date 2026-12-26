@@ -99,3 +99,8 @@ void Core::initialize()
 
     }
 }
+
+std::string_view Core::app_type()
+{
+    return "cloud";
+}
