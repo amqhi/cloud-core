@@ -2,7 +2,7 @@
 <!-- AUTO-GENERATED FILE. DO NOT EDIT DIRECTLY. -->
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
-    <CloudIncludeDirs>$(CloudIncludeDirs)$(MSBuildThisFileDirectory)src;$(MSBuildThisFileDirectory)src\utils;</CloudIncludeDirs>
+    <CloudIncludeDirs>$(CloudIncludeDirs)$(MSBuildThisFileDirectory)src;</CloudIncludeDirs>
     <CloudJavaBindingIncludeDirs>$(CloudJavaBindingIncludeDirs)$(MSBuildThisFileDirectory)bindings\java;</CloudJavaBindingIncludeDirs>
   </PropertyGroup>
   <ItemGroup>

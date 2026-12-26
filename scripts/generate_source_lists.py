@@ -22,7 +22,6 @@ def get_shared_definitions():
     return {
         "include_dirs": [
             ROOT_DIR / "src",
-            ROOT_DIR / "src" / "utils",
             ],
         "sources": [
             *_sources(ROOT_DIR / "src"),

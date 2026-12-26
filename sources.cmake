@@ -3,7 +3,6 @@
 
 set(CLOUD_INCLUDE_DIRS
     ${CMAKE_CURRENT_LIST_DIR}/src
-    ${CMAKE_CURRENT_LIST_DIR}/src/utils
 )
 
 set(CLOUD_SOURCES

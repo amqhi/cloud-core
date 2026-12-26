@@ -3,7 +3,6 @@
 
 cloud_include_dirs = include_directories(
   'src',
-  'src/utils',
 )
 
 cloud_sources = files(
